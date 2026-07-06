@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SNCF Réseau EIV étiquettes </title>
+    <link rel="icon" type="logoSNCF" href="Logo SNCF Réseau.jpg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- LIGNES rails -->
+    <div class="catenary catenary-1">
+        <div class="catenary-line"></div>
+    </div>
+    <div class="catenary catenary-2">
+        <div class="catenary-line"></div>
+    </div>
+    <div class="catenary catenary-3">
+        <div class="catenary-line"></div>
+    </div>
+
+    <!-- PARTICULES LUMINEUSES -->
+    <div class="sparks">
+        <div class="spark"></div>
+        <div class="spark"></div>
+        <div class="spark"></div>
+        <div class="spark"></div>
+    </div>
+
+    <div class="container">
+        <!-- HEADER -->
+        <header class="header">
+            <h1>SNCF Réseau EIV</h1>
+            <p class="subtitle">GÉNÉRATEUR D'ÉTIQUETTES</p>
+            <div class="stats">TOTAL LIGNES: <span id="total-lignes">10000</span></div>
+        </header>
+
+        <!-- SYMBOLES -->
+        <section class="section">
+            <h2>SYMBOLES SNCF Réseau EIV</h2>
+            <div class="symboles-grid" id="symboles"></div>
+
+            <!-- DEUX BOUTONS PERSONNALISÉS VIDES -->
+            <div class="custom-symboles-grid">
+                <div class="custom-symbole-wrapper">
+                    <div class="symbole-item custom-item" id="custom-1" data-slot="1">
+                        <input class="custom-input" id="custom-input-1" type="text" placeholder="Symbole..." maxlength="20">
+                    </div>
+                </div>
+                <div class="custom-symbole-wrapper">
+                    <div class="symbole-item custom-item" id="custom-2" data-slot="2">
+                        <input class="custom-input" id="custom-input-2" type="text" placeholder="Symbole..." maxlength="20">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NAVIGATION -->
+        <section class="section">
+            <h2>N° ID</h2>
+            <div class="nav-buttons">
+                <button class="btn-nav" id="btn-first">⏮</button>
+                <button class="btn-nav" id="btn-prev">◀</button>
+                <div class="ligne-counter">
+                    LIGNE <input type="text" id="ligne-input" value="1" readonly>
+                    /
+                    <input type="number" id="total-custom" value="0" min="1" class="total-editable" title="Modifier le total">
+                </div>
+                <button class="btn-nav" id="btn-next">▶</button>
+                <button class="btn-nav" id="btn-last">⏭</button>
+            </div>
+        </section>
+
+        <!-- ÉDITEUR -->
+        <section class="section">
+            <h2>Barre d'info étiquette</h2>
+            <div class="editor-grid">
+                <div>
+                    <label>Symboles SNCF</label>
+                    <input type="text" id="edit-id">
+                </div>
+                <div>
+                    <label>Code constructeur</label>
+                    <input type="text" id="edit-type" value="ROCK">
+                </div>
+                <div>
+                    <label>Lettre de série</label>
+                    <input type="text" id="edit-lettres">
+                </div>
+                <div>
+                    <label>Désignation</label>
+                    <input type="text" id="edit-nom">
+                </div>
+                <div>
+                    <label>N° de série</label>
+                    <input type="text" id="edit-numero">
+                </div>
+            </div>
+        </section>
+
+        <!-- APERÇU -->
+        <section class="section">
+            <h2>APERÇU étiquette</h2>
+            <div class="zoom-controls">
+                <button class="btn-zoom">-</button>
+                <span>100%</span>
+                <button class="btn-zoom">+</button>
+                <button class="btn-zoom">⟲</button>
+            </div>
+            <div class="canvas-container">
+                <canvas id="canvas"></canvas>
+            </div>
+        </section>
+
+        <!-- OPTIONS EXPORT -->
+        <section class="section">
+            <h2>OPTIONS D'EXPORT</h2>
+            <div class="export-options">
+                <label><input type="radio" name="format" value="jpg" checked> JPG</label>
+            </div>
+        </section>
+
+        <!-- ACTIONS -->
+        <div class="actions">
+            <button class="btn-action secondary" id="btn-generer-un-JPG">GÉNÉRER UN JPG</button>
+            <button class="btn-action primary" id="btn-generer-tout">GÉNÉRER EN MASSE</button>
+        </div>
+    </div>
+
+    <input type="file" id="file-input" style="display: none;">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
